@@ -39,7 +39,7 @@ export const site = {
 };
 
 export const announcements = [
-  { text: "Free shipping on orders $70+", href: "/shop" },
+  { text: "Free shipping on orders $100+", href: "/shop" },
   { text: "Vegan · Cruelty-free · Paraben-free", href: "/about" },
 ];
 
@@ -184,7 +184,7 @@ export const faqs = [
   },
   {
     q: "How much is shipping?",
-    a: "Standard shipping is {{standardShipping}}, and free on orders of $70 or more. Express shipping is $15. We currently ship within the United States only.",
+    a: "Standard shipping is {{standardShipping}}, and free on orders of $100 or more. Express shipping is $15. We currently ship within the United States only.",
   },
   {
     q: "What is your return policy?",
