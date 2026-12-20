@@ -4,6 +4,7 @@ import { bestsellers as copy } from "@/content/site";
 import { Hero } from "@/components/home/hero";
 import { TrustStrip } from "@/components/home/trust-strip";
 import { Bestsellers } from "@/components/home/bestsellers";
+import { PopUp, popUpIsOn } from "@/components/home/pop-up";
 
 export const revalidate = 60;
 
@@ -16,6 +17,7 @@ export default async function HomePage() {
   return (
     <>
       <Hero />
+      {popUpIsOn() && <PopUp />}
       <TrustStrip />
       <Bestsellers products={products.slice(0, copy.count)} />
     </>

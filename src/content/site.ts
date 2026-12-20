@@ -252,3 +252,27 @@ export const launchGift = {
   cta: { label: "Shop the Collection", href: "/shop" },
   photo: { src: "/launch/gift.jpg", alt: "A woman with glossy lips holds a silver Loved Beauty Hyaluronic Acid Lip Gloss tube across her mouth" },
 };
+
+/**
+ * In-person pop-up shop. Shows on the home page and leads the announcement bar
+ * until `endsAt`, then both disappear on their own with no deploy needed.
+ * For the next event, change the dates and copy here and swap the flyer.
+ */
+export const popUp = {
+  endsAt: "2026-12-20T19:00:00-06:00",
+  eyebrow: "In Person",
+  headline: "Loved Beauty",
+  accent: "Pop-Up",
+  date: "Sunday, December 20",
+  time: "5 PM to 7 PM",
+  announce: "Pop-up shop Sun Dec 20 · 5 to 7 PM · Cypress, TX",
+  text: "Our online collection, in person. Come swatch your shades, try the glosses and shop the full lineup.",
+  address: { line1: "25410 Northwest Fwy", line2: "Cypress, TX 77429" },
+  directions: "https://www.google.com/maps/search/?api=1&query=25410+Northwest+Fwy+Cypress+TX+77429",
+  flyer: {
+    src: "/events/pop-up-dec-20.webp",
+    width: 1117,
+    height: 1409,
+    alt: "Loved Beauty pop-up flyer: a woman in a pink dress and pink heels with a giant Loved Beauty shopping bag over her head",
+  },
+};

@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { announcements as standing, launchGift } from "@/content/site";
+import { announcements as standing, launchGift, popUp } from "@/content/site";
 import { useGift } from "@/components/marketing/gift-context";
 import { PauseIcon, PlayIcon } from "@/components/ui/icons";
 
 const REDUCED = "(prefers-reduced-motion: reduce)";
+const POP_UP_ENDS = Date.parse(popUp.endsAt);
+const noop = () => () => {};
 const subscribe = (notify: () => void) => {
   const mq = window.matchMedia(REDUCED);
   mq.addEventListener("change", notify);
@@ -22,10 +24,13 @@ const subscribe = (notify: () => void) => {
 export function AnnouncementBar() {
   // While opening-day gifts are left, the offer leads and the standing message follows.
   const gift = useGift();
-  const announcements =
+  // The pop-up leads while it is on. Checked in the browser only, so the server render never disagrees.
+  const popUpOn = useSyncExternalStore(noop, () => Date.now() < POP_UP_ENDS, () => false);
+  const offers =
     gift.status === "on"
       ? [{ text: `Free lip gloss with the first ${launchGift.total} orders over $${launchGift.min}${gift.left === null ? "" : ` · ${gift.left} left`}`, href: launchGift.cta.href }, ...standing]
       : standing;
+  const announcements = popUpOn ? [{ text: popUp.announce, href: "/#pop-up" }, ...offers] : offers;
   const [turn, setIndex] = useState(0);
   const index = turn % announcements.length;
   const [held, setHeld] = useState(false);
