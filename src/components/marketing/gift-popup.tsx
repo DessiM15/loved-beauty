@@ -8,6 +8,7 @@ import { launchGift } from "@/content/site";
 import { CloseIcon } from "@/components/ui/icons";
 import { useModal } from "@/lib/a11y/use-modal";
 import { giftsLeftLabel, useGift } from "./gift-context";
+import { usePopUpOn } from "@/lib/pop-up";
 
 const script = Allura({ weight: "400", subsets: ["latin"], display: "swap" });
 const KEY = "lb_gift_dismissed";
@@ -20,7 +21,9 @@ const KEY = "lb_gift_dismissed";
  */
 export function GiftPopup() {
   const gift = useGift();
-  const on = gift.status === "on";
+  // While the in-person pop-up is on, its own popup takes this slot so shoppers never get two.
+  const popUpOn = usePopUpOn();
+  const on = gift.status === "on" && !popUpOn;
   const [open, setOpen] = useState(false);
   const [eyebrow, setEyebrow] = useState(launchGift.eyebrow);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -59,7 +62,7 @@ export function GiftPopup() {
 
   useModal(rootRef, open && on, dismiss, { initialFocus: closeRef, fallback: "#main" });
 
-  if (!open || gift.status !== "on") return null;
+  if (!open || !on) return null;
   const left = giftsLeftLabel(gift.left);
 
   return (

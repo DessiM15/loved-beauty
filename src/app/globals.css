@@ -488,3 +488,26 @@ strong {
     background: url("/about/edge-right.jpg") 0 0 / 100% 100% no-repeat var(--about-rose);
   }
 }
+
+/* Pop-up marquee: four copies of the run, shifted by one copy per loop so it never jumps. */
+@keyframes lb-marquee {
+  to {
+    transform: translateX(-25%);
+  }
+}
+.lb-marquee-track {
+  animation: lb-marquee 32s linear infinite;
+}
+.lb-marquee:hover .lb-marquee-track,
+.lb-marquee:focus-within .lb-marquee-track,
+.lb-marquee[data-paused] .lb-marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lb-marquee-track {
+    animation: none;
+  }
+  .lb-marquee button {
+    display: none;
+  }
+}

@@ -254,18 +254,20 @@ export const launchGift = {
 };
 
 /**
- * In-person pop-up shop. Shows on the home page and leads the announcement bar
- * until `endsAt`, then both disappear on their own with no deploy needed.
+ * In-person pop-up shop. Shows as a popup, a scrolling marquee and a home page section
+ * until `endsAt`, then everything disappear on their own with no deploy needed.
  * For the next event, change the dates and copy here and swap the flyer.
  */
 export const popUp = {
-  endsAt: "2026-12-20T19:00:00-06:00",
+  /** Everything about the pop-up comes down on its own at this moment. */
+  endsAt: "2026-12-20T19:30:00-06:00",
   eyebrow: "In Person",
   headline: "Loved Beauty",
   accent: "Pop-Up",
   date: "Sunday, December 20",
   time: "5 PM to 7 PM",
-  announce: "Pop-up shop Sun Dec 20 · 5 to 7 PM · Cypress, TX",
+  /** Phrases that scroll across the marquee strip at the top of every page. */
+  marquee: ["Pop-Up Shop Today", "Sunday, December 20", "5 PM to 7 PM", "25410 Northwest Fwy, Cypress, TX", "Online Inventory Sold In Person"],
   text: "Our online collection, in person. Come swatch your shades, try the glosses and shop the full lineup.",
   address: { line1: "25410 Northwest Fwy", line2: "Cypress, TX 77429" },
   directions: "https://www.google.com/maps/search/?api=1&query=25410+Northwest+Fwy+Cypress+TX+77429",

@@ -8,6 +8,8 @@ import { Footer } from "@/components/layout/footer";
 import { WelcomePopup } from "@/components/marketing/welcome-popup";
 import { GiftProvider } from "@/components/marketing/gift-context";
 import { GiftPopup } from "@/components/marketing/gift-popup";
+import { PopUpMarquee } from "@/components/marketing/pop-up-marquee";
+import { PopUpModal } from "@/components/marketing/pop-up-modal";
 import { RevealObserver } from "@/components/motion/reveal-observer";
 import { ScrollManager } from "@/components/motion/scroll-manager";
 
@@ -27,6 +29,7 @@ export function StoreShell({ children }: { children: ReactNode }) {
       </a>
       <GiftProvider>
       <CartProvider>
+        <PopUpMarquee />
         <AnnouncementBar />
         <Header />
         <main id="main" tabIndex={-1} className="flex-1 outline-none">
@@ -35,6 +38,7 @@ export function StoreShell({ children }: { children: ReactNode }) {
         <Footer />
         <CartDrawer />
         <CartAnnouncer />
+        <PopUpModal />
         <GiftPopup />
         <WelcomePopup />
       </CartProvider>
