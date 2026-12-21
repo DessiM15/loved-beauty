@@ -254,27 +254,30 @@ export const launchGift = {
 };
 
 /**
- * In-person pop-up shop. Shows as a popup, a scrolling marquee and a home page section
- * until `endsAt`, then everything disappear on their own with no deploy needed.
- * For the next event, change the dates and copy here and swap the flyer.
+ * In-person pop-up shop. Shows as a popup, a scrolling marquee and a home page section.
+ * `endsAt` takes it all down on its own at that moment; null keeps it up until changed here.
+ * `id` names this announcement: change it and shoppers who closed the popup see it again.
+ * History: the Dec 20, 2026 pop-up in Cypress was canceled for weather; now announcing a new Houston date.
  */
-export const popUp = {
-  /** Everything about the pop-up comes down on its own at this moment. */
-  endsAt: "2026-12-20T19:30:00-06:00",
-  eyebrow: "In Person",
-  headline: "Loved Beauty",
-  accent: "Pop-Up",
-  date: "Sunday, December 20",
-  time: "5 PM to 7 PM",
+export const popUp: {
+  id: string;
+  endsAt: string | null;
+  eyebrow: string;
+  headline: string;
+  accent: string;
+  modalHeading: string;
+  text: string;
+  marquee: string[];
+  photo: { src: string; alt: string };
+} = {
+  id: "houston-coming-soon",
+  endsAt: null,
+  eyebrow: "Coming Soon · Houston, TX",
+  headline: "Pop-Up Shop",
+  accent: "Coming Soon",
+  modalHeading: "Coming Soon",
+  text: "Our December 20 pop-up was canceled due to weather, but we are coming back. A new pop-up in Houston, TX is on the way. Follow us so you are the first to know the date.",
   /** Phrases that scroll across the marquee strip at the top of every page. */
-  marquee: ["Pop-Up Shop Today", "Sunday, December 20", "5 PM to 7 PM", "25410 Northwest Fwy, Cypress, TX", "Online Inventory Sold In Person"],
-  text: "Our online collection, in person. Come swatch your shades, try the glosses and shop the full lineup.",
-  address: { line1: "25410 Northwest Fwy", line2: "Cypress, TX 77429" },
-  directions: "https://www.google.com/maps/search/?api=1&query=25410+Northwest+Fwy+Cypress+TX+77429",
-  flyer: {
-    src: "/events/pop-up-dec-20.webp",
-    width: 1117,
-    height: 1409,
-    alt: "Loved Beauty pop-up flyer: a woman in a pink dress and pink heels with a giant Loved Beauty shopping bag over her head",
-  },
+  marquee: ["Pop-Up Shop Coming Soon", "Houston, TX", "New Date Announced Soon", "Shop Online Anytime"],
+  photo: { src: "/hero/launch-oil.jpg", alt: "The model with her eyes closed holding Shimmer Glow Oil Spray against her cheek" },
 };
